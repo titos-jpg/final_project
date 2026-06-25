@@ -1,0 +1,1896 @@
+﻿# Knowledge Base IT Helpdesk
+
+Structured dataset for an IT helpdesk LLM/RAG project. Use headings and separators as chunk boundaries when indexing into the vector database.
+
+Organization: PT Solusi IT Konsultan (PT SITK)
+Department: IT Helpdesk
+
+---
+
+## Part 1 - PREAMBLE & DOCUMENT STRUCTURE
+
+1.1 Document Purpose
+This document is the official Knowledge Base for the IT Helpdesk team of PT Solusi IT Konsultan. It contains all Standard Operating Procedures (SOPs), technical Runbooks, and supporting appendices used to handle requests, incidents, and daily system maintenance. All technicians are required to refer to this document when providing support services to 500+ internal employees and 50+ external clients.
+
+1.2 Document Lifecycle
+Review: Every 6 months (January & July).
+
+Update: Whenever there is an infrastructure change or a new policy.
+
+Current version: 2.0 (April 2026).
+
+Document owner: IT Service Delivery Manager.
+
+1.3 Classification Structure
+Code | Category | Example
+SOP-001 | Standard Operating Procedure | SOP-003 (Password Reset)
+RB-002 | Tactical Runbook | RB-DB-001 (DB Recovery)
+APP-003 | Appendix/Table | APP-ERR-01 (Error Code List)
+
+---
+
+## Part 2 - STANDARD OPERATING PROCEDURES (SOP)
+
+---
+
+### SOP-001 - IT SUPPORT TICKET MANAGEMENT (Version 2.1)
+
+Attribute | Value
+Code | SOP-001
+Version | 2.1
+Effective | 1 April 2026
+Status | Active
+1.1 Purpose and Benefits
+To create a structured, transparent, and accountable workflow for every support request. With this SOP, it is expected that no ticket is missed, every ticket has a clear owner, and SLAs can be monitored in real-time.
+
+1.2 Detailed Flow (Steps 0 - 8)
+
+Step | Activity | Detailed Instruction | Tools | Target Time
+0 | Pre-filtering | The system automatically classifies tickets based on keywords (password, crash, install, etc.). If detected as spam or a test, it is closed automatically. | AI/ServiceNow | Real-time
+1 | Receipt & Confirmation | The on-shift technician receives a notification. Within 5 minutes, change the status to "In Progress" and add a comment: "Thank you, your ticket is being reviewed." | Ticket Portal | 5 minutes
+2 | Classification & Prioritization | Use the Impact x Urgency matrix (ITIL). Impact: (1=Single user, 2=Department, 3=Company). Urgency: (High/Medium/Low). The result determines the Priority (P1-P4). | ITIL Matrix | 15 minutes
+3 | Initial Diagnosis (L1) | The L1 technician performs a "First Time Fix" (FTF). Check if a solution already exists in the Knowledge Base. If yes, resolve immediately. | KB, Remote Tools | 2 hours
+4 | Escalation (If needed) | If FTF fails, escalate according to SOP-004. Include all logs and steps already tried. | Ticket System | 15 minutes
+5 | Resolution (L2/L3) | The L2 technician resolves the issue. Perform configuration changes or system repairs. | Admin Tools | Varies
+6 | Functional Verification | After the change, ask the user to test the main function. If the user does not respond within 2 hours, the technician must contact them by phone. | Phone/Email | 1 hour
+7 | Solution Documentation | Write the solution in "Problem - Cause - Solution" format in the resolution field. This will become material for a new KB article. | Ticket System | 30 minutes
+8 | Closure & Survey | Close the ticket. The system automatically sends a CSAT survey to the user. | Automatic | -
+1.3 SLA Rules & Internal Penalties
+
+P1 (Critical): Response <15 minutes, Resolution <4 hours. If failed, automatic escalation to the Service Manager.
+
+P2 (High): Response <30 minutes, Resolution <8 hours.
+
+P3 (Normal): Response <2 hours, Resolution <48 hours.
+
+P4 (Low): Response <4 hours, Resolution <5 Business Days.
+
+SLA Breach: If the resolution time is exceeded, the ticket is automatically flagged as "Breached" and reported in the weekly management meeting.
+
+---
+
+### SOP-002 - HARDWARE TROUBLESHOOTING (Version 2.0)
+
+Attribute | Value
+Code | SOP-002
+Version | 2.0
+Effective | 1 April 2026
+2.1 Hardware Scope
+Covers the following devices:
+
+Laptop: Dell Latitude 54xx, HP EliteBook 8xx, MacBook Pro M1/M2.
+
+Desktop: Dell OptiPlex 70xx series.
+
+Peripherals: Mouse, Keyboard, Webcam, Jabra Headset.
+
+Printer: Konica Minolta bizhub 4xx series, HP LaserJet Enterprise.
+
+2.2 Tiered Diagnostic Procedure
+
+Level 1: Physical Check (10 minutes)
+
+Check power cables, adapters, and LED indicators.
+
+For laptops: perform a "Hard Reset" - unplug the adapter, remove the battery (if internal, press and hold the power button for 15 seconds), then reassemble.
+
+For printers: check paper status, toner, and USB/Network connection.
+
+Level 2: Software/Driver Check (20 minutes)
+
+Open Device Manager (devmgmt.msc). Look for a yellow exclamation mark (!).
+
+For graphics issues: Use DDU (Display Driver Uninstaller) in Safe Mode to clean old drivers, then install the latest driver from the official website.
+
+For audio issues: Ensure the Windows Audio service is running. Type services.msc > find Windows Audio > Restart.
+
+Level 3: Event Log Check (30 minutes)
+
+Open Event Viewer (eventvwr.msc).
+
+Filter by "Critical" and "Error" levels within the last 24 hours.
+
+Common special Event IDs:
+
+Event ID 41 (Kernel-Power) = Unexpected restart, possibly PSU or overheating.
+
+Event ID 7000 = Service failed to start due to permission or dependency issues.
+
+Event ID 1001 = BugCheck (Blue Screen). Note the stop code (e.g., 0x0000007B).
+
+2.3 Specific Case Handling (Matrix)
+
+Symptom | Initial Diagnosis | Solution | Escalate to L2?
+Blue Screen (BSOD) | Note the STOP Code. Check RAM with Windows Memory Diagnostic. | If RAM is OK, run sfc /scannow and DISM /Online /Cleanup-Image /RestoreHealth. | Yes, if BSOD persists after 2 repair attempts.
+Laptop Overheating | Check temperature via HWMonitor (>90°C). | Clean the fan with compressed air. Replace thermal paste if necessary. | Yes, if it still overheats after cleaning.
+Hard Drive Clicking | A clicking sound indicates mechanical failure. | Immediately back up data via a bootable USB. Replace with an SSD. | No, replace the hardware directly.
+Monitor No Display | Check VGA/HDMI/DP cable. Try another monitor. | Reset BIOS by removing the CMOS battery. | Yes, if the onboard GPU is dead.
+---
+
+### SOP-003 - PASSWORD RESET & ACCOUNT UNLOCK MANAGEMENT (Version 2.2)
+
+Attribute | Value
+Code | SOP-003
+Version | 2.2
+Effective | 1 April 2026
+3.1 Identity Verification Procedure (100% Mandatory)
+Purpose: To prevent social engineering that could lead to data breaches.
+
+Verification Methods (Choose one that is possible):
+
+Via Phone (Recommended):
+
+Ask for the 6-digit NIK (National ID Number).
+
+Ask for the date of birth (DD/MM/YYYY format).
+
+Ask for the mother's maiden name (first 3 letters only).
+
+Via Video Call (For Directors):
+
+Match the face with the photo in the HRD database.
+
+Via Written Ticket (Only if phone is not possible):
+
+The ticket must originate from a company email (@ptsitk.co.id).
+
+Attach a photo of the KTP (ID card) or a digital signature.
+
+3.2 Reset Procedure in Active Directory (With PowerShell)
+
+Open Active Directory Users and Computers or use PowerShell as follows:
+
+powershell:
+# 1. Find user
+Get-ADUser -Filter {SamAccountName -eq "username"} -Properties *
+# 2. Unlock account
+Unlock-ADAccount -Identity "username"
+# 3. Reset password (must be run as Domain Admin)
+$NewPassword = Read-Host "Enter Temporary Password" -AsSecureString
+Set-ADAccountPassword -Identity "username" -NewPassword $NewPassword -Reset
+Set-ADUser -Identity "username" -ChangePasswordAtLogon $true
+# 4. Check status
+Get-ADUser "username" -Properties LockedOut, PasswordLastSet, PasswordExpired
+
+3.3 New Password Policy (Follows NIST SP 800-63B)
+
+Minimum length 12 characters, maximum 64 characters.
+
+Must contain: Uppercase letters, lowercase letters, numbers, and special symbols (!@#$%^&*).
+
+Must not contain the username, company name, or common words (password, admin, 123456).
+
+Expiration: 90 days. Warning starts at D-7.
+
+History: Must not use the last 6 passwords.
+
+3.4 Troubleshooting Frequent Account Lockouts
+If a user's account keeps getting locked every 15 minutes:
+
+Check `netstat -ano` on the user's workstation, look for connections to the DC on port 445/139.
+
+Open Control Panel > Credential Manager > Delete all stored Windows credentials.
+
+Check mobile applications (email on phone) that might be using the old password.
+
+If still locked, use the Account Lockout Status tool (LockoutStatus.exe) from Microsoft to trace the source DC.
+
+---
+
+### SOP-004 - L1 TO L2/L3 TICKET ESCALATION PROCESS (Version 1.1)
+
+Attribute | Value
+Code | SOP-004
+Version | 1.1
+Effective | 1 April 2026
+4.1 Mandatory Escalation Matrix
+
+Condition | Action | Escalation Recipient
+P1 ticket not resolved in 2 hours | Automatic escalation (paging) | L2 Lead & Service Manager
+P2 ticket not resolved in 6 hours | Manual escalation | L2 Shift Lead
+Issue involves 3+ different systems | Manual escalation | IT Architect
+User requests escalation due to dissatisfaction | Manual escalation | Helpdesk Team Lead
+Bug found in application code | Escalate with the last git commit | Development Team (L3)
+4.2 Escalation Message Format (MANDATORY)
+text :
+[ESCALATION] - [TIMESTAMP]
+=================================
+TICKET ID: INC-2026-04-00123
+ESCALATED BY: [L1 Technician Name]
+REASON: [Example: Failed to resolve P2 in 6 hours, still getting error 500 on the backend]
+ATTACHED DOCUMENTATION:
+1. app.log file (attach the last 50 lines)
+2. Error screenshot
+3. Steps already tried: restart service, clear cache, rollback config.
+URGENCY: HIGH
+REQUEST: Please assist with heap dump analysis.
+=================================
+
+4.3 Inter-Shift Handover Procedure
+
+15 minutes before the shift ends, the technician must write "Shift Handover Notes" on any pending tickets.
+
+Format: [HANDOVER] - Issue X is still in progress. A, B, C have been done. Next action: Try D or escalate if it fails.
+
+The receiving shift must read all notes within the first 30 minutes of their shift.
+
+---
+
+### SOP-005 - SYSTEM ALERT & NOTIFICATION MONITORING (Version 1.2)
+
+Attribute | Value
+Code | SOP-005
+Version | 1.2
+Effective | 1 April 2026
+5.1 Monitoring Tools Used
+
+Zabbix (Infrastructure): CPU, RAM, Disk, Network bandwidth.
+
+Datadog (Application Performance): APM trace, error rate, latency.
+
+Elastic Stack (ELK) (Log Aggregation): For centralized log search.
+
+PagerDuty (Alerting): For wake-up calls during P1 incidents.
+
+5.2 Shift Procedure (Expanded)
+
+Morning Shift (08:00 - 16:00):
+
+08:00: Open the Zabbix dashboard. Review alerts that occurred between 00:00 - 08:00.
+
+08:30: Brief standup meeting with the night team (if any).
+
+12:00: Re-check the dashboard, prioritize untackled alerts.
+
+15:00: Prepare handover for the afternoon shift.
+
+Afternoon Shift (16:00 - 00:00):
+
+16:00: Receive handover from the morning shift. Focus on "Warming" alerts (increasing error rate).
+
+20:00: Check daily backups (were they successful?).
+
+23:00: Final check before the night shift.
+
+Night Shift (00:00 - 08:00):
+
+Focus on the maintenance window (if there are updates/patching).
+
+No maintenance? Perform passive monitoring. A P1 alert will trigger an alarm in the NOC room.
+
+5.3 Action Plan per Alert Severity
+
+Severity | Example Alert | Action | Communication
+Critical | "Host DB-PROD-01 is DOWN" | 1. Wake up on-call. 2. Check physical server/IPMI. 3. If not possible, failover to DR site. | Inform CEO & CTO via SMS blast.
+High | "Disk usage > 85% on App Server" | 1. SSH to the server. 2. `du -sh /*` to find large folders. 3. Delete old logs or move to cold storage. | Update in the #it-alerts Slack channel.
+Medium | "High latency > 200ms to DC" | 1. Traceroute to the DC. 2. Check for packet loss. 3. Contact ISP if necessary. | No broadcast needed, just log in an internal ticket.
+Low | "SSL certificate expires in 30 days" | Create a task ticket to renew the cert. | No emergency communication needed.
+---
+
+### SOP-006 - IT INVENTORY & ASSET MANAGEMENT (Version 2.0)
+
+Attribute | Value
+Code | SOP-006
+Version | 2.0
+Effective | 1 April 2026
+6.1 Asset Database (Asset Management System)
+Use Snipe-IT as the Single Source of Truth for all IT assets.
+Every asset must have the following attributes:
+
+Asset Tag (format: AST-XXXXX)
+
+Serial Number (from manufacturer)
+
+Purchase Date & Warranty End Date
+
+Assigned To (User or Department)
+
+Status: Deployed, In Stock, Maintenance, Retired, Lost.
+
+Last Audit Date.
+
+6.2 Quarterly Physical Audit Procedure
+
+Preparation: Export the asset list from Snipe-IT to Excel.
+
+Execution: Technicians visit each department with a barcode scanner.
+
+Matching: Scan the physical barcode, match it with the database. If a mismatch is found (e.g., user A is using user B's laptop), update the database immediately.
+
+Findings: Create a findings report (Missing, Damaged, Extra).
+
+Follow-up: For missing assets, coordinate with HRD and Security for an investigation.
+
+6.3 Procurement & Receiving Procedure
+
+Request: A department manager submits a PR (Purchase Request) to IT via the system.
+
+Approval: The IT Manager approves the specifications.
+
+Receiving: When the goods arrive, the technician performs a QC (Quality Check) - physical check, functional check, accessory check.
+
+Staging: Perform OS imaging and install standard software (according to SOP-007).
+
+Deploy: Hand over to the user with a signed BAST (Handover Report).
+
+---
+
+### SOP-007 - NEW HARDWARE INSTALLATION & CONFIGURATION (Version 1.1)
+
+Attribute | Value
+Code | SOP-007
+Version | 1.1
+Effective | 1 April 2026
+7.1 Standard Image & Software (Windows 11/ macOS)
+Must be installed on all devices:
+
+OS: Windows 11 Pro (22H2+) or macOS Sonoma 14+.
+
+Office: Microsoft 365 Apps for Enterprise (Word, Excel, PP, Outlook, Teams).
+
+Security: CrowdStrike Falcon (EDR) + Windows Defender with ASR rules.
+
+Connectivity: Palo Alto GlobalProtect VPN, Cisco AnyConnect (backup).
+
+Management: Intune Company Portal (for policy and self-service).
+
+Tools: Notepad++, WinSCP, PuTTY, 7-Zip, Zoom/Google Meet.
+
+7.2 Deployment Checklist (Must be checked)
+
+Asset tag attached to the laptop body (bottom or side).
+
+BIOS updated to the latest version.
+
+BitLocker Encryption enabled (TPM + PIN).
+
+Domain Join to corp.ptsitk.co.id.
+
+User added to the local Administrators group? NO (only Users).
+
+Network printers added via GPO.
+
+Network drives mapped (H: for Home, S: for Shared).
+
+User successfully logs in for the first time and changes the password.
+
+7.3 MacBook Procedure (Special)
+
+Register with Apple Business Manager (ABM).
+
+Enroll in Jamf Pro or Intune for MDM.
+
+Install Rosetta 2 for old application compatibility.
+
+Configure FileVault for disk encryption.
+
+---
+
+### SOP-008 - SECURITY & ACCESS POLICY (Version 2.1)
+
+Attribute | Value
+Code | SOP-008
+Version | 2.1
+Effective | 1 April 2026
+8.1 Joiner & Leaver Procedure (Onboarding/Offboarding)
+
+Onboarding (New Employee):
+
+D-1 before joining: Create AD account, set up email, add to distribution groups.
+
+D+1: Grant access to internal applications (Jira, Confluence, GitLab) according to role.
+
+D+7: Evaluate additional access if needed.
+
+Offboarding (Resigning/Fired Employee):
+
+Immediately (<= 1 hour) after HRD notification:
+
+Disable the AD account (Disable-ADAccount -Identity "user").
+
+Revoke Office 365 license.
+
+Revoke all OAuth tokens and active sessions (via Azure AD > Users > Revoke Sessions).
+
+Data Backup: Back up data from OneDrive and mailbox to the manager's account for 30 days (according to local GDPR rules).
+
+Asset Recovery: Coordinate with HRD to retrieve the laptop and access card.
+
+8.2 MFA (Multi-Factor Authentication) Policy
+
+Mandatory for all users, without exception (including directors).
+
+Allowed methods: Microsoft Authenticator (preferred), Google Authenticator, or FIDO2 Security Key (YubiKey).
+
+Prohibited: SMS OTP (considered insecure).
+
+MFA reset procedure: The user submits a ticket, the technician performs identity verification (SOP-003), then deletes the old auth method in the Azure AD portal.
+
+---
+
+### SOP-009 - DOCUMENTATION & KNOWLEDGE BASE MAINTENANCE (Version 1.2)
+
+Attribute | Value
+Code | SOP-009
+Version | 1.2
+Effective | 1 April 2026
+9.1 Standard KB Article Format (Mandatory)
+Every KB article must follow the format below to be consistent and easily searchable by AI/RAG.
+
+markdown:
+---
+title: "[Brief Problem Title]"
+category: "[Hardware/Software/Network/Access]"
+tags: [keyword1, keyword2, keyword3]
+date_created: YYYY-MM-DD
+last_reviewed: YYYY-MM-DD
+---
+#### Problem
+[Problem description from the user's perspective]
+
+#### Symptoms
+- [Symptom 1]
+- [Symptom 2]
+
+#### Root Cause (if known)
+[Technical explanation of why this happens]
+
+#### Solution (Step-by-Step)
+1. [Step 1 with command if any]
+2. [Step 2]
+3. [Step 3]
+
+#### Verification
+[How to verify that the solution was successful]
+
+#### Prevention
+[Long-term prevention steps]
+
+9.2 Review Cycle
+
+Every 6 months, the Helpdesk Lead will randomly check 10% of the articles.
+
+If outdated information is found (e.g., referring to a decommissioned server), the article will be flagged as "Deprecated" and a new version will be created.
+
+Articles with 0 views in 12 months will be archived.
+
+---
+
+### SOP-010 - IT ASSET END-OF-LIFE & DISPOSAL (Version 1.0)
+
+Attribute | Value
+Code | SOP-010
+Version | 1.0
+Effective | 1 April 2026
+(Previous content expanded with the following details)
+
+10.1 EOL (End of Life) Criteria
+
+Laptop/Desktop: Age > 4 years or no longer supports Windows 11 (TPM 2.0).
+
+Server: Age > 5 years or no spare part support.
+
+Software: Version that no longer receives security patches from the vendor.
+
+10.2 Data Sanitization Methods (Priority order)
+
+Physical Destruction (for damaged HDDs/SSDs): Using an NSA/CSS certified shredder.
+
+Degaussing (for magnetic HDDs): Using a strong magnet to scramble the data.
+
+Software Wipe (for functional HDDs/SSDs):
+
+Use DBAN (Darik's Boot and Nuke) for HDDs with the Gutmann method (35-pass) or DoD 5220.22-M (7-pass).
+
+For SSDs, use ATA Secure Erase via hdparm in Linux:
+sudo hdparm --user-master u --security-set-pass p /dev/sdX
+sudo hdparm --user-master u --security-erase p /dev/sdX
+
+10.3 Disposal Certificate
+After disposal, the vendor must issue a Certificate of Destruction that includes:
+
+Device serial number.
+
+Sanitization method.
+
+Date and signature of the executor.
+
+This document is stored in the IT department as proof of audit compliance.
+
+---
+
+### SOP-011 - DATA BACKUP & RESTORE PROCEDURE (NEW)
+
+Attribute | Value
+Code | SOP-011
+Version | 1.0
+Effective | 1 April 2026
+11.1 Backup Schedule
+
+Database (PostgreSQL, MySQL): Full backup every day at 01:00 WIB. WAL (Write-Ahead Log) is archived every 15 minutes.
+
+File Server (SMB/NFS): Incremental backup every 6 hours. Full backup every Sunday at 02:00.
+
+VMware VMs: Weekly snapshot, monthly full backup to offsite (DR site).
+
+11.2 Restore Procedure (Self-Service)
+
+The user submits a restore ticket mentioning the file path and the date the file was last seen.
+
+The L1 technician opens the backup console (Veeam / Commvault).
+
+Search for the file/folder by path and timestamp.
+
+Select a restore point (e.g., 2 days ago).
+
+Restore to the original location (overwrite) or an alternative location (e.g., user's Desktop).
+
+Verify file integrity with the user.
+
+11.3 Disaster Recovery (DR) Test
+
+Every 3 months, the IT team conducts a Disaster Recovery simulation.
+
+Target: RTO (Recovery Time Objective) < 2 hours, RPO (Recovery Point Objective) < 15 minutes.
+
+Simulation results are recorded and evaluated.
+
+---
+
+### SOP-012 - REMOTE SUPPORT (NEW)
+
+Attribute | Value
+Code | SOP-012
+Version | 1.0
+Effective | 1 April 2026
+12.1 Approved Tools
+
+Microsoft Remote Desktop (RDP): Only for internal connections via VPN.
+
+TeamViewer (Corporate License): For external users or those who cannot use VPN.
+
+BeyondTrust / Bomgar: For privileged access support (if required).
+
+12.2 Remote Security Protocol
+
+Must request permission via phone/chat before initiating a remote session.
+
+Never ask the user for their Windows password. Use the "Request Control" mechanism in TeamViewer.
+
+Enable session recording in TeamViewer (mandatory for auditing).
+
+Limit access only to the problematic application. Do not browse the user's personal files.
+
+Log out of the remote session immediately after finishing, do not leave the session open.
+
+12.3 Troubleshooting Remote Lag
+If the remote connection is slow:
+
+Lower the color quality to 16-bit or switch to "Optimize for Speed" mode.
+
+Close heavy applications on the user's side (e.g., a browser with many tabs).
+
+Use a LAN cable connection instead of WiFi.
+
+---
+
+### SOP-013 - PATCH MANAGEMENT & SYSTEM UPDATES (NEW)
+
+Attribute | Value
+Code | SOP-013
+Version | 1.0
+Effective | 1 April 2026
+13.1 Patching Policy
+
+Windows: Patch Tuesday (2nd week of each month). Deployment is done on D+1 (Wednesday) for testing, D+7 (the following Wednesday) for production.
+
+Linux: Security patches (kernel, openssl, etc.) are applied within 48 hours of release.
+
+Applications: Minor updates are done weekly, major updates are done with a change request.
+
+13.2 Deployment Procedure (Using WSUS/SCCM)
+
+Synchronization: Synchronize WSUS with Microsoft Update.
+
+Approval: Approve patches that have passed testing in the staging environment (10 pilot units).
+
+Deployment Rings:
+
+Ring 1: IT Department (earliest, for bug detection).
+
+Ring 2: Power Users (proactive users).
+
+Ring 3: All Users (automatic deployment outside of business hours).
+
+Compliance Check: 7 days after deployment, the compliance report must be > 95%.
+
+13.3 Patch Rollback
+If a patch causes an application to crash:
+
+Identify the problematic patch KB.
+
+Uninstall the patch via command: `wusa /uninstall /kb:1234567 /quiet /norestart`.
+
+Hold the patch in WSUS with a "Declined" status.
+
+Communicate to the infrastructure team.
+
+---
+
+### SOP-014 - INCIDENT & STAKEHOLDER COMMUNICATION (NEW)
+
+Attribute | Value
+Code | SOP-014
+Version | 1.0
+Effective | 1 April 2026
+14.1 Incident Communication Matrix (P1 & P2)
+
+Severity | Internal Communication | External Communication (Clients)
+P1 | Broadcast to the entire company via Slack/WA Group "❗IT CRISIS - [Summary]" every 30 minutes. Update C-level via SMS. | The Account Manager contacts affected clients within 15 minutes.
+P2 | Update in the #it-alerts channel every 2 hours. | No external communication needed unless requested.
+14.2 Post-Mortem Template (After P1 is Resolved)
+Must be created within 3 business days after the incident. Format:
+text:
+# Post-Mortem: [Incident Title]
+**Date:** YYYY-MM-DD
+**Duration:** Start - End
+**Impact:** [Number of affected users/clients, revenue loss if any]
+
+#### Timeline
+- T0: [First event detected]
+- T1: [First action]
+- T2: [Escalation]
+- T3: [Resolution]
+
+#### Root Cause
+[Root cause analysis]
+
+#### Action Items
+- [ ] [Corrective action 1] - PIC: [Name] - Deadline: [Date]
+- [ ] [Corrective action 2] - PIC: [Name] - Deadline: [Date]
+
+---
+
+## Part 3 - TECHNICAL RUNBOOKS (EXPANDED + NEW)
+
+---
+
+### RB-DB-001 - POSTGRESQL DATABASE DOWN - EXPANDED
+
+Attribute | Value
+Code | RB-DB-001
+Category | Database
+Severity | P1
+Quick Diagnosis Steps (Text Flowchart):
+Does `systemctl status postgresql` show "active"?
+- YES -> Check connection logs (Step 4)
+- NO -> Is "Disk Full"?
+- YES -> Cleanup WAL (Step 3a)
+- NO -> Is "Corrupt Data"?
+- YES -> Recovery Mode (Step 3b)
+- NO -> Restart service (Step 5)
+
+Step 3a Detail Cleanup WAL (Write-Ahead Logs):
+If the /var/lib/postgresql disk is 100% full:
+bash:
+# Check WAL size
+du -sh /var/lib/postgresql/data/pg_wal/
+# Delete archived WALs (if archive_mode = on)
+pg_archivecleanup -d /var/lib/postgresql/data/pg_wal/ 000000010000000000000001
+# Or, if there is no archive, force a checkpoint and remove
+psql -c "CHECKPOINT;"
+
+Restart:
+sudo systemctl restart postgresql
+
+Step 3b Detail Recovery Mode:
+If data is corrupt:
+bash:
+# Try starting in single-user mode
+sudo -u postgres postgres --single -D /var/lib/postgresql/data
+# If "database system is ready to accept connections" appears, you're good!
+# Immediately dump the data
+sudo -u postgres pg_dumpall > /backup/dump_full_$(date +%Y%m%d).sql
+# Stop, delete data, initdb, and restore
+sudo systemctl stop postgresql
+sudo rm -rf /var/lib/postgresql/data/*
+sudo -u postgres initdb -D /var/lib/postgresql/data
+sudo systemctl start postgresql
+sudo -u postgres psql -f /backup/dump_full_*.sql
+
+---
+
+### RB-NET-001 - INTERNET OUTAGE - EXPANDED
+
+Step 1: Verify with MTR (My TraceRoute)
+Run `mtr 8.8.8.8` to see at which hop packet loss occurs.
+
+If loss is at hop 1 (internal router) -> internal problem.
+
+If loss is at hops 2-3 (ISP gateway) -> ISP problem.
+
+If loss is at the final hop (Google DNS) -> DNS problem.
+
+Step 2: Restart Network Devices (In Order)
+
+ONT/Fiber Modem (Black/ZTE): Unplug power, wait 2 minutes for capacitors to discharge, plug back in. Wait for the PON light to be solid green.
+
+Firewall Router (Palo Alto/Cisco): Restart via console or web.
+
+Core Switch (If the internal network is also down): Restart the switch, but be careful as it can take 5 minutes for STP convergence.
+
+Step 3: Check VLAN Configuration (if any)
+If only one department is down, check the switch port configuration:
+bash:
+show vlan brief
+show interfaces status
+# If the port is shutdown, enable it
+interface gig1/0/10
+no shutdown
+
+---
+
+### RB-EMAIL-001 - EMAIL / OFFICE 365 DOWN - EXPANDED
+
+Step 1: Use PowerShell for Quick Diagnosis
+powershell:
+# Install Module if not present
+Install-Module -Name ExchangeOnlineManagement -Force
+# Connect
+Connect-ExchangeOnline -UserPrincipalName admin@ptsitk.co.id
+# Check service status
+Get-ServiceHealth
+# Check mail queue (if on-premise)
+Get-Queue -Server mail01 -Count 10
+
+Step 2: If there is a Mail Flow issue (stuck email)
+
+Check connector: `Get-OutboundConnector | fl`
+
+Flush queue if necessary: `Retry-Queue -Identity "mail01\Unreachable"`
+
+Step 3: If a User Cannot Log In to Outlook
+
+Check if the user still has a license: `Get-MsolUser -UserPrincipalName user@ptsitk.co.id | fl IsLicensed`
+
+If the license is active, ask the user to repair their Outlook profile: Control Panel > Mail > Show Profiles > Delete the profile, create a new one.
+
+---
+
+### RB-VPN-001 - VPN CANNOT CONNECT - EXPANDED
+
+Diagnosis Based on Error Code:
+
+Error Code | Meaning | Solution
+800 | Unable to establish connection | Check if port 443/UDP is open on the user's firewall.
+809 | Network connectivity issue | Check MTU. Lower the client MTU to 1300.
+13801 | Certificate validation failed | Expired client certificate. Regenerate it in the portal.
+789 | L2TP/IPSec mismatch | Change the protocol to SSL VPN (GlobalProtect).
+
+Step 1: Reset Winsock (For Windows)
+
+cmd:
+netsh winsock reset
+netsh int ip reset
+ipconfig /flushdns
+
+Restart PC.
+
+Step 2: Check Time Sync
+VPN often fails due to a time difference between the client and server > 5 minutes.
+
+cmd:
+w32tm /query /status
+w32tm /resync
+
+---
+
+### RB-APP-001 - INTERNAL APP ERROR 500 - EXPANDED
+
+Step 1: Identify Error Type from Stack Trace
+
+java.lang.OutOfMemoryError -> Increase heap memory (JVM options -Xmx4g), restart.
+
+java.sql.SQLException: Connection refused -> Check if the database is reachable.
+
+org.springframework.dao.DataIntegrityViolationException -> Duplicate data input/foreign key error. Ask the user to check their input.
+
+Step 2: Restart Application with Graceful Shutdown
+
+bash:
+# For Tomcat
+sudo systemctl stop tomcat
+sudo kill -9 $(pgrep -f tomcat) # if forced
+sudo systemctl start tomcat
+# Check startup log
+sudo tail -f /var/log/tomcat/catalina.out
+
+Step 3: Check Dependencies (Redis, RabbitMQ)
+If it's a microservices application, check if the service discovery (Eureka) is running.
+
+bash:
+curl -X GET http://localhost:8761/eureka/apps
+
+---
+
+### RB-AD-001 - ACTIVE DIRECTORY REPLICATION FAILURE - NEW
+
+Attribute | Value
+Code | RB-AD-001
+Category | Directory Service
+Severity | P1
+Symptoms: Users can't log in, passwords are not synchronized between DCs, GPOs are not updated.
+
+Step 1: Check Replication Status
+powershell:
+repadmin /showrepl
+repadmin /syncall /AdeP
+
+Step 2: Check for "Journal Wrap Error"
+powershell:
+repadmin /showrepl * /csv > repl.csv
+# Look for "Last Success" and "Last Failure" columns
+# If error 8606 (dirty shutdown) exists, perform an authoritative restore:
+repadmin /syncall /force
+
+Step 3: Restart NETLOGON & KDC Services
+
+powershell:
+Restart-Service NetLogon -Force
+Restart-Service kdc -Force
+
+---
+
+### RB-SEC-001 - MALWARE / RANSOMWARE OUTBREAK - NEW
+
+Attribute | Value
+Code | RB-SEC-001
+Category | Security
+Severity | P1
+Emergency Procedure (Golden Hour):
+
+Immediate Isolation: Unplug the LAN cable or disable the switch port remotely.
+
+Turn off WiFi on the affected access point.
+
+Clear credentials stored in memory (reboot DC).
+
+Run an EDR Scan (CrowdStrike) from the central console for all endpoints.
+
+If Ransomware is confirmed (files have .encrypted extension):
+
+Do not shut down the PC (for memory forensics analysis).
+
+Acquire a memory image using FTK Imager.
+
+Report to the external SOC team.
+
+Restore from the latest backup (see SOP-011).
+
+---
+
+### RB-PRN-001 - PRINT SERVER DOWN - NEW
+
+Attribute | Value
+Code | RB-PRN-001
+Category | Hardware/Print
+Severity | P2
+Symptoms: All printers cannot print. Spooler service error.
+
+Step 1: Check Print Spooler
+
+cmd:
+net start spooler
+# If it fails, check dependencies
+sc qc spooler
+
+Step 2: Clear Corrupted Queue
+
+cmd:
+net stop spooler
+del /Q C:\Windows\System32\spool\PRINTERS\*.*
+net start spooler
+
+Step 3: Check Print Server Disk Space
+If the disk is full (C:), print jobs cannot be spooled. Delete logs or move the spool folder to another drive.
+
+---
+
+## Part 4 - APPENDICES
+
+---
+
+### APP-ERR-01 - LIST OF ERROR CODES & QUICK SOLUTIONS
+
+Error Code | System | Meaning | Quick Solution
+0x80070005 | Windows | Access Denied | Run the program as Administrator. Check folder permissions.
+0x80004005 | Windows | Unspecified error | Check the event log. Often caused by antivirus blocking.
+0x80070002 | Windows | File not found | Restore the file from backup or repair the installation.
+0xE06D7363 | Windows | C++ Exception | Update VC++ Redistributable.
+ERROR_LOGON_FAILURE (1326) | AD | Wrong Username/Pass | Reset password according to SOP-003.
+ERROR_ACCOUNT_LOCKED_OUT (1909) | AD | Account locked | Unlock via ADUC.
+53 (Name not found) | Network | Hostname not resolved | Check DNS. `ipconfig /flushdns`.
+404 | Web | Page not found | Check the URL, restart the application.
+502 Bad Gateway | Web | Gateway error | Check the backend service, restart.
+503 Service Unavailable | Web | Overload / maintenance | Check the database connection, restart the service.
+---
+
+### APP-CMD-01 - COMMONLY USED BASIC COMMANDS
+
+Command | Function | Example
+ipconfig /all | View IP configuration | Check DHCP server, DNS, MAC address.
+ping -t [IP] | Continuous ping | Real-time connection monitoring.
+tracert [host] | Trace network route | Check hop latency.
+nslookup [host] | Check DNS resolution | Verify internal DNS.
+netstat -ano | View active connections and PIDs | Find which port is being used.
+tasklist /FI "PID eq [PID]" | Find process by PID | Identify the application.
+chkdsk /f /r | Repair disk | Scan for bad sectors.
+sfc /scannow | Repair system files | Corrupt system files.
+dism /online /cleanup-image /restorehealth | Repair Windows image | Before SFC.
+Get-Service | List services (Powershell) | Check service status.
+Restart-Computer -Force | Force restart | For remote restart.
+---
+
+### APP-ESC-01 - ESCALATION MATRIX & EMERGENCY CONTACTS
+
+Level | Team | Contact (Dummy) | Working Hours
+L1 | Helpdesk | helpdesk@ptsitk.co.id | 24/7 (Shift)
+L2 | Infra & Network | infra@ptsitk.co.id | 08:00 - 20:00 (On-call)
+L3 | Dev & Engineering | dev@ptsitk.co.id | 09:00 - 18:00 (Weekdays)
+Vendor | ISP (Telkom) | 123 | 24/7
+Vendor | Microsoft Support | 021-xxxx | 24/7 (Premier)
+On-Call Schedule: See the shared calendar "IT On-Call Rotation".
+
+---
+
+### APP-CHK-01 - TECHNICIAN'S DAILY CHECKLIST
+
+No | Task | Morning Shift | Afternoon Shift | Night Shift
+1 | Check Monitoring Dashboard | Yes | Yes | Yes
+2 | Review new incoming tickets | Yes | Yes | Yes (conditional)
+3 | Check backup log | Yes | Yes | -
+4 | Check server disk space | Yes | - | -
+5 | Check user VPN status | Yes | Yes | -
+6 | Update KB if there is a new solution | Yes | - | -
+7 | Handover to the next shift | Yes | Yes | Yes
+---
+
+### APP-TMP-01 - TICKET RESPONSE TEMPLATES
+
+Template for Initial Response (Acknowledge):
+
+"Hello [User Name], thank you for reporting this issue. I am [Technician Name] from the IT Helpdesk team and I will be handling your ticket number [INC-XXXX]. I am currently conducting an initial investigation. I will provide a further update within [30 minutes / 1 hour]. To assist with the process, could you please provide additional information: [e.g., an error screenshot]? Thank you."
+
+Template for Resolution (Closure):
+
+"Hello [User Name], the issue regarding [mention the issue] has been successfully resolved. The cause was [mention the cause]. The solution we applied was [mention the solution]. Please confirm if everything is now working normally on your end. If you encounter any further issues, please reply to this ticket. The ticket will be closed in 24 hours."
+
+---
+
+### APP-GLO-01 - IT GLOSSARY
+
+Term | Definition
+SLA | Service Level Agreement - An agreement on the level of service.
+RTO | Recovery Time Objective - The target time for recovery.
+RPO | Recovery Point Objective - The target tolerance for data loss.
+AD | Active Directory - Microsoft's directory service.
+GPO | Group Policy Object - Group policy for configuration.
+KB | Knowledge Base - A repository of knowledge.
+FTF | First Time Fix - Resolution on the first contact.
+EDR | Endpoint Detection and Response - Endpoint security.
+MFA | Multi-Factor Authentication - Layered authentication.
+SSO | Single Sign-On - Log in once for all applications.
+DNS | Domain Name System - Translates names to IPs.
+DHCP | Dynamic Host Configuration Protocol - Automatic IP provider.
+VPN | Virtual Private Network - A virtual private network.
+RDP | Remote Desktop Protocol - A remote desktop protocol.
+SSH | Secure Shell - Secure remote access (Linux).
+WAL | Write-Ahead Log - Database transaction log.
+VM | Virtual Machine - A virtual machine.
+DR | Disaster Recovery - Disaster recovery.
+SMTP | Simple Mail Transfer Protocol - Email sending protocol.
+POP/IMAP | Email receiving protocols.
+---
+
+## Part 5 - Helpdesk FAQ Articles for Retrieval
+
+This section contains concise articles based on common user problems. The format is suitable for direct L1 chatbot answers.
+
+---
+
+### KB-001 - Computer Won't Turn On
+
+Category: Hardware
+Summary: Initial guide for when a computer or laptop does not respond when the power button is pressed.
+
+Symptoms:
+- The screen remains black.
+- The power indicator light is off.
+- There is no fan noise or sign of device activity.
+
+Possible causes:
+- The power cable or adapter is not properly connected.
+- The power outlet is faulty.
+- The laptop battery is dead or the adapter is broken.
+- A hardware component is faulty.
+
+Solution steps:
+1. Ensure the power cable is firmly connected to the device and the power outlet.
+2. Try using another power outlet that is confirmed to be working.
+3. For laptops, unplug the adapter for 30 seconds, then plug it back in.
+4. Press and hold the power button for 10 to 15 seconds, then try turning it on again.
+5. If available, try another suitable adapter or power cable.
+
+Escalation:
+- Escalate to IT if the device still won't turn on after basic steps.
+- Escalate immediately if there is a burning smell, unusual noise, or the device has been exposed to liquid.
+
+Keywords: computer dead, laptop won't turn on, no power, black screen, adapter
+
+---
+
+---
+
+### KB-002 - Slow Computer
+
+Category: Performance
+Summary: Guide for handling a computer that runs slowly when opening applications or performing daily tasks.
+
+Symptoms:
+- Applications take a long time to open.
+- The cursor often freezes.
+- The device feels hot.
+- CPU, RAM, or disk usage is very high.
+
+Possible causes:
+- Too many applications are running in the background.
+- Insufficient RAM capacity.
+- Storage is almost full.
+- Malware or unofficial applications.
+- A system update is running in the background.
+
+Solution steps:
+1. Restart the computer to clear temporary processes.
+2. Close unused applications.
+3. Check the storage capacity and leave at least 15 percent of free space.
+4. Delete temporary files via Disk Cleanup or Storage Settings.
+5. Disable unnecessary startup applications.
+6. Run an antivirus scan.
+7. Ensure the operating system and main applications are updated.
+
+Escalation:
+- Escalate if performance remains slow after basic cleaning.
+- Escalate if recurring error messages, bluescreens, or suspected malware infections appear.
+
+Keywords: slow computer, sluggish laptop, slow application, full disk, high RAM
+
+---
+
+---
+
+### KB-003 - Cannot Connect to WiFi
+
+Category: Network
+Summary: Guide for when a device cannot connect to the office or home WiFi network.
+
+Symptoms:
+- WiFi does not appear in the network list.
+- The status is connected but there is no internet.
+- A wrong password message appears.
+- The connection frequently drops.
+
+Possible causes:
+- The device's WiFi is turned off.
+- The network password has changed.
+- The signal is too weak.
+- The router or access point is faulty.
+- The saved network profile is corrupted.
+
+Solution steps:
+1. Ensure airplane mode is off and WiFi is on.
+2. Move the device closer to the access point.
+3. Forget the WiFi network, then reconnect with the latest password.
+4. Restart the device.
+5. If other networks can be connected to, the problem is likely with the specific network.
+6. If all devices fail to connect, restart the router or contact IT.
+
+Escalation:
+- Escalate if the office WiFi does not appear or many users are affected.
+- Escalate if the user needs access to the internal network or VPN.
+
+Keywords: WiFi not connecting, internet dropping, wrong WiFi password, network not appearing
+
+---
+
+---
+
+### KB-004 - Slow or Unstable Internet
+
+Category: Network
+Summary: Initial check guide when the internet connection feels slow, frequently times out, or disconnects.
+
+Symptoms:
+- Websites take a long time to load.
+- Video meetings are choppy.
+- Uploads or downloads fail.
+- Cloud applications frequently reconnect.
+
+Possible causes:
+- Poor WiFi signal quality.
+- The bandwidth is fully utilized.
+- Internet provider outage.
+- The VPN is slowing down the connection.
+- Many synchronization applications are running.
+
+Solution steps:
+1. Check if the problem occurs on one device or all devices.
+2. If using WiFi, move closer to the access point or use a LAN cable.
+3. Close large download, streaming, or synchronization applications.
+4. Turn the device's WiFi off and on again.
+5. Restart the router only if the user has permission.
+6. Try accessing other websites to distinguish between an internet problem and a specific website problem.
+7. If using a VPN, temporarily disconnect it for testing, unless work access requires the VPN.
+
+Escalation:
+- Escalate if many users are affected.
+- Escalate if the office connection is completely down or disrupting operational services.
+
+Keywords: slow internet, connection dropping, meeting lag, high latency, bandwidth
+
+---
+
+---
+
+### KB-005 - Cannot Log In to Windows
+
+Category: Account and Access
+Summary: Guide for when a user cannot log in to Windows using an office or local account.
+
+Symptoms:
+- The password is rejected.
+- An account locked message appears.
+- The PIN is unavailable.
+- The user profile fails to load.
+
+Possible causes:
+- The password is wrong or has expired.
+- The account is locked due to too many login attempts.
+- The device is not connected to the domain network.
+- The Windows profile is corrupted.
+
+Solution steps:
+1. Ensure the Caps Lock and Num Lock keys are set correctly.
+2. Try logging in with the last remembered password.
+3. If using an office account, ensure the device is connected to the office network or VPN if required.
+4. If available, use the company's official password reset option.
+5. Do not ask for or share passwords via chat.
+
+Escalation:
+- Escalate to IT for account unlock, password reset, or profile check.
+- Escalate immediately if there are indications that the account is being used by someone else.
+
+Keywords: cannot log in, wrong password, account locked, Windows PIN, profile failed
+
+---
+
+---
+
+### KB-006 - Forgot Office Account Password
+
+Category: Account and Access
+Summary: Secure procedure for users who have forgotten their office account password.
+
+Symptoms:
+- The user cannot log in to email, laptop, internal applications, or VPN.
+- The old password is not accepted.
+- The system requests a password change.
+
+Possible causes:
+- The password has expired.
+- The user has forgotten the password.
+- The account is locked due to failed login attempts.
+
+Solution steps:
+1. Direct the user to the company's official password reset portal if available.
+2. Ask the user to follow the identity verification process according to policy.
+3. Suggest creating a strong password that is not used on other services.
+4. After the reset, ask the user to log in again to their email, work applications, and VPN.
+5. Never ask the user to send their password to anyone.
+
+Escalation:
+- Escalate if the user fails to perform a self-service reset.
+- Escalate if the user's phone number or authentication method is no longer active.
+
+Keywords: forgot password, reset password, password expired, office account, verification
+
+---
+
+---
+
+### KB-007 - Cannot Send Email
+
+Category: Email
+Summary: Guide for when an email fails to send or gets stuck in the outbox folder.
+
+Symptoms:
+- The email is stuck in the outbox.
+- A bounce-back or delivery failed message appears.
+- The attachment is not sent.
+- The email application shows an offline status.
+
+Possible causes:
+- Internet connection problem.
+- The attachment size is too large.
+- The recipient's email address is wrong.
+- The mailbox is full.
+- The email server is experiencing an outage.
+
+Solution steps:
+1. Ensure the internet connection is active.
+2. Double-check the recipient's email address.
+3. If there is a large attachment, compress the file or use an official cloud storage link.
+4. Check if the email application is in offline mode.
+5. Close and reopen the email application.
+6. Try sending an email without an attachment as a test.
+
+Escalation:
+- Escalate if all emails fail to send.
+- Escalate if a bounce-back from an internal domain or a server error message appears.
+
+Keywords: email send fail, outbox, bounce back, large attachment, mailbox
+
+---
+
+---
+
+### KB-008 - Not Receiving Emails
+
+Category: Email
+Summary: Guide for when a user is not receiving emails that should have been sent.
+
+Symptoms:
+- Emails from a specific sender are not visible.
+- The inbox is not updating.
+- Emails are going to spam or junk.
+- Email synchronization is slow.
+
+Possible causes:
+- An email filter or rule is moving the message.
+- The mailbox is full.
+- The email is in spam or quarantine.
+- The email application synchronization is faulty.
+- The sender mistyped the address.
+
+Solution steps:
+1. Check the Spam, Junk, Archive, Deleted Items, and other folders.
+2. Use the search feature by sender name or subject.
+3. Check if the mailbox is full.
+4. Open email via webmail to compare with the desktop application.
+5. Ask the sender to ensure the recipient address is correct.
+6. Check active rules or filters.
+
+Escalation:
+- Escalate if an important email is not found in webmail.
+- Escalate if an email is suspected to be held in the mail gateway or quarantine.
+
+Keywords: not receiving email, empty inbox, spam, junk, quarantine, email rule
+
+---
+
+---
+
+### KB-009 - Printer Cannot Print
+
+Category: Printer
+Summary: Initial guide for when a document does not come out of the printer.
+
+Symptoms:
+- The document is stuck in the print queue.
+- The printer is offline.
+- The printer's indicator light is blinking.
+- The printout does not come out.
+
+Possible causes:
+- The printer is off or not connected to the network.
+- The paper is out or jammed.
+- The ink or toner is out.
+- The printer driver is faulty.
+- The print queue is stuck.
+
+Solution steps:
+1. Ensure the printer is on and not displaying any physical errors.
+2. Check the paper, toner, and for possible paper jams.
+3. Ensure the computer is connected to the same network as the printer.
+4. Cancel the document stuck in the print queue, then try printing again.
+5. Restart the printer and the computer.
+6. Select the correct printer as the print destination.
+
+Escalation:
+- Escalate if the printer remains offline after a restart.
+- Escalate if there is a hardware error, a difficult paper jam, or the driver needs reinstallation.
+
+Keywords: printer offline, cannot print, print queue, paper jam, toner out
+
+---
+
+---
+
+### KB-010 - Blurry or Streaky Printout
+
+Category: Printer
+Summary: Guide for printouts that are unclear, faded, streaky, or have incorrect colors.
+
+Symptoms:
+- The printout is blurry.
+- There are vertical or horizontal lines.
+- Colors are missing.
+- The page is blank.
+
+Possible causes:
+- The ink or toner is almost out.
+- The printer head is dirty.
+- The drum or cartridge is faulty.
+- The print quality setting is too low.
+
+Solution steps:
+1. Check the ink or toner level.
+2. Run the cleaning or maintenance feature from the printer application.
+3. Ensure the paper type is appropriate.
+4. Change the print quality to standard or high quality if necessary.
+5. Try printing a test page.
+
+Escalation:
+- Escalate if cleaning does not improve the printout.
+- Escalate if a cartridge, drum, or printer service is needed.
+
+Keywords: blurry printout, streaky print, ink out, toner, printer cleaning
+
+---
+
+---
+
+### KB-011 - Application Won't Open
+
+Category: Application
+Summary: Guide for when a work application fails to open, closes by itself, or displays an error.
+
+Symptoms:
+- The application crashes on launch.
+- An error message appears.
+- The application stops responding.
+- The shortcut does not work.
+
+Possible causes:
+- The application is not updated.
+- The configuration file is corrupted.
+- An application dependency is missing.
+- The user's access rights are insufficient.
+- The antivirus is blocking the application.
+
+Solution steps:
+1. Restart the computer.
+2. Open the application from the Start Menu, not just the desktop shortcut.
+3. Ensure the application is not running multiple instances in the Task Manager.
+4. Run an application update if available.
+5. Note the complete error message or take a screenshot.
+6. Try opening with the same user account after a restart.
+
+Escalation:
+- Escalate if the application continues to crash or requires reinstallation.
+- Include the application name, version, error message, time of occurrence, and a screenshot.
+
+Keywords: application error, application crash, won't open application, broken shortcut
+
+---
+
+---
+
+### KB-012 - VPN Not Connecting
+
+Category: Network and Access
+Summary: Guide for when the office VPN fails to connect or frequently disconnects.
+
+Symptoms:
+- The VPN is stuck on "connecting".
+- An "authentication failed" message appears.
+- The VPN is connected, but internal applications are still inaccessible.
+- The VPN connection frequently drops.
+
+Possible causes:
+- The user's internet is unstable.
+- Password or MFA issue.
+- The VPN certificate or profile has expired.
+- The VPN application needs an update.
+- The user has not been granted access.
+
+Solution steps:
+1. Ensure the internet connection is normal without the VPN.
+2. Restart the VPN application.
+3. Check the username, password, and MFA code.
+4. Ensure the device's date and time are correct.
+5. Try switching networks, for example, from WiFi to a hotspot, for testing.
+6. If the VPN is connected but internal applications fail, try accessing again after 1 minute.
+
+Escalation:
+- Escalate if a certificate error, access denied, or MFA not received message appears.
+- Escalate if a new user does not yet have VPN access rights.
+
+Keywords: VPN failed, VPN connecting, authentication failed, MFA, internal access
+
+---
+
+---
+
+### KB-013 - Shared Folder Access Denied
+
+Category: File Sharing and Access
+Summary: Guide for when a user cannot open a shared folder on the network.
+
+Symptoms:
+- "Access denied" appears.
+- The folder requests a username and password.
+- "Network path not found".
+- The drive mapping is missing.
+
+Possible causes:
+- The user does not have permission.
+- The device is not connected to the office network or VPN.
+- The folder path is incorrect.
+- The file server is experiencing an outage.
+- The account password has changed, so old credentials are saved.
+
+Solution steps:
+1. Ensure the user is connected to the office network or VPN.
+2. Double-check the shared folder path.
+3. Try accessing using the official path format from IT.
+4. If the password was recently changed, restart the computer and log in again.
+5. Remove old credentials from Credential Manager if directed by IT.
+
+Escalation:
+- Escalate for permission addition or access group verification.
+- Escalate if many users cannot open the same folder.
+
+Keywords: shared folder, access denied, drive mapping, network path, permission
+
+---
+
+---
+
+### KB-014 - Storage Full
+
+Category: Storage
+Summary: Guide for safely cleaning up device storage space.
+
+Symptoms:
+- A "disk full" warning appears.
+- Updates fail due to insufficient space.
+- Applications are slow or cannot save files.
+
+Possible causes:
+- Downloaded files have accumulated.
+- Temporary files are too large.
+- Old videos, backups, or installers are stored.
+- Cloud synchronization is storing many files offline.
+
+Solution steps:
+1. Check the capacity of the main drive.
+2. Empty the Recycle Bin.
+3. Delete temporary files via Storage Settings or Disk Cleanup.
+4. Move large work files to the official company storage.
+5. Delete old, unnecessary installers.
+6. Do not delete system folders like Windows, Program Files, or application files without IT guidance.
+
+Escalation:
+- Escalate if the full space is caused by system folders, large logs, or is unknown.
+- Escalate if the device needs a storage upgrade.
+
+Keywords: disk full, storage full, cannot save, cleanup, recycle bin
+
+---
+
+---
+
+### KB-015 - Blue Screen or Computer Restarts on Its Own
+
+Category: Operating System
+Summary: Guide for handling Windows blue screens, sudden restarts, or recurring crashes.
+
+Symptoms:
+- A blue screen appears.
+- The computer restarts without warning.
+- The device hangs then shuts down.
+- An error appears after an update or driver installation.
+
+Possible causes:
+- A faulty driver.
+- Hardware overheating.
+- Faulty RAM, storage, or other components.
+- A failed system update.
+- Malware.
+
+Solution steps:
+1. Note the error code that appears on the blue screen if possible.
+2. Restart the device and do not immediately open many applications.
+3. Ensure ventilation is not blocked and the device is not too hot.
+4. Unplug any recently installed external devices.
+5. Run Windows Update if the device is stable.
+6. Run an antivirus scan.
+
+Escalation:
+- Escalate if the blue screen occurs more than once a day.
+- Escalate if the error appears after a driver update, hardware upgrade, or if the device was dropped.
+
+Keywords: blue screen, BSOD, restarts on its own, Windows crash, driver error
+
+---
+
+---
+
+### KB-016 - Malware or Suspicious Pop-ups
+
+Category: Security
+Summary: Guide for when a user sees suspicious pop-ups, the browser changes on its own, or the computer is suspected of being infected with malware.
+
+Symptoms:
+- Many ad pop-ups.
+- The browser opens unknown pages.
+- The antivirus gives a warning.
+- The computer suddenly becomes slow.
+- There are unknown applications.
+
+Possible causes:
+- The user installed an unofficial application.
+- A malicious email attachment was opened.
+- A suspicious browser extension.
+- A malicious website changed the browser settings.
+
+Solution steps:
+1. Do not click on suspicious pop-ups or links.
+2. Disconnect from the internet if there is very suspicious activity.
+3. Run a full antivirus scan.
+4. Remove unknown browser extensions.
+5. Do not enter any passwords until the device is declared safe.
+6. Note the time of the incident and the last activity before the symptoms appeared.
+
+Escalation:
+- Escalate immediately to IT or the security team if malware is suspected.
+- Escalate if the user has already entered a password on a suspicious site.
+
+Keywords: malware, virus, pop-up, phishing, antivirus, browser hijack
+
+---
+
+---
+
+### KB-017 - Phishing or Suspicious Email
+
+Category: Security
+Summary: Guide for recognizing and handling suspected phishing emails.
+
+Symptoms:
+- The email asks for a password, OTP, or sensitive data.
+- The sender's address is similar to an official domain but not the same.
+- There is pressure to pay or click a link immediately.
+- An unsolicited attachment.
+- The email's language is unnatural.
+
+Possible causes:
+- A phishing attempt.
+- Email address spoofing.
+- The sender's account may have been compromised.
+
+Solution steps:
+1. Do not click links or open attachments.
+2. Do not reply to the email with personal data or passwords.
+3. Carefully check the sender's address.
+4. Report the email to the official IT security channel.
+5. Delete the email after reporting if company policy allows.
+6. If you have already clicked a link, immediately change your password through the official portal and report it to IT.
+
+Escalation:
+- Escalate immediately if the user has already entered a password, OTP, or sensitive data.
+- Escalate if a phishing email is received by many users.
+
+Keywords: phishing, fake email, suspicious link, OTP, malicious attachment
+
+---
+
+---
+
+### KB-018 - Camera or Microphone Not Working
+
+Category: Devices and Meetings
+Summary: Guide for when the camera or microphone is not detected in a meeting application.
+
+Symptoms:
+- The camera is black.
+- The microphone is not picking up sound.
+- The audio device does not appear.
+- The meeting application shows permission denied.
+
+Possible causes:
+- The wrong device is selected in the meeting application.
+- Camera or microphone permissions are disabled.
+- A faulty driver.
+- The device is being used by another application.
+- The hardware mute button is active.
+
+Solution steps:
+1. Ensure the camera or microphone is not muted.
+2. Select the correct camera and microphone device in the meeting application.
+3. Close other applications that might be using the camera or microphone.
+4. Check camera and microphone permissions in the system settings.
+5. Unplug and replug the external headset or webcam.
+6. Restart the meeting application or the computer.
+
+Escalation:
+- Escalate if the device is not detected in the system.
+- Escalate if the driver needs to be updated or the physical device is damaged.
+
+Keywords: camera not on, mic not working, meeting, audio, camera permission
+
+---
+
+---
+
+### KB-019 - External Monitor Not Detected
+
+Category: Hardware
+Summary: Guide for when a second monitor or projector is not displaying an image.
+
+Symptoms:
+- The external monitor is black.
+- The screen is not detected.
+- The display only appears on the laptop.
+- The resolution is incorrect.
+
+Possible causes:
+- The HDMI, DisplayPort, or VGA cable is loose.
+- The monitor input is incorrect.
+- The display mode has not been changed.
+- The docking station is faulty.
+- The graphics driver is faulty.
+
+Solution steps:
+1. Ensure the video cable is firmly connected on both sides.
+2. Select the appropriate monitor input.
+3. Press Windows + P and select Duplicate or Extend.
+4. Unplug and replug the cable or docking station.
+5. Restart the computer if the monitor is still not detected.
+6. Try another cable or monitor to differentiate the source of the problem.
+
+Escalation:
+- Escalate if the monitor is not detected after testing the cable and input.
+- Escalate if the docking station or device port is suspected to be damaged.
+
+Keywords: monitor not detected, second screen, HDMI, projector, Windows P
+
+---
+
+---
+
+### KB-020 - Windows Update Failed
+
+Category: Operating System
+Summary: Guide for when a Windows update fails, gets stuck, or repeatedly asks for a restart.
+
+Symptoms:
+- The update stops at a certain percentage.
+- A Windows Update error code appears.
+- The device repeatedly asks for a restart.
+- The update fails due to insufficient storage.
+
+Possible causes:
+- Unstable internet connection.
+- Full storage.
+- Corrupted update files.
+- Driver or security application conflict.
+- The device was turned off during the update.
+
+Solution steps:
+1. Ensure the device is connected to a stable internet and the charger is plugged in for laptops.
+2. Restart the computer then try updating again.
+3. Ensure there is at least 15 percent free storage.
+4. Run the Windows Update Troubleshooter if available.
+5. Note the error code that appears.
+6. Do not force shut down the device while an update is in progress unless it is truly stuck for a long time.
+
+Escalation:
+- Escalate if the update repeatedly fails with the same error code.
+- Escalate if the device cannot boot into Windows after an update.
+
+Keywords: Windows Update failed, update stuck, update error, repeated restart
+
+---
+
+---
+
+### KB-021 - OneDrive or Cloud Sync Issues
+
+Category: Cloud Storage
+Summary: Guide for when cloud files are not syncing, the status is pending, or file conflicts appear.
+
+Symptoms:
+- Files do not appear on other devices.
+- The sync status is pending for a long time.
+- A file conflict copy appears.
+- The cloud application requests re-login.
+
+Possible causes:
+- Unstable internet connection.
+- The cloud account is logged out.
+- The filename is too long or contains unsupported characters.
+- The cloud storage is full.
+- The file is open in another application.
+
+Solution steps:
+1. Ensure the internet is active.
+2. Open the cloud application and ensure the account is logged in.
+3. Check the sync status and error messages.
+4. Close the file being edited, then wait for synchronization.
+5. Rename the file if it is too long or contains special characters.
+6. Check the cloud storage capacity.
+
+Escalation:
+- Escalate if an important work file is missing or a conflict cannot be resolved.
+- Escalate if the cloud account cannot be logged into or the company storage is full.
+
+Keywords: OneDrive error, sync pending, file not syncing, cloud storage, conflict copy
+
+---
+
+---
+
+### KB-022 - Internal Application Inaccessible
+
+Category: Internal Application
+Summary: Guide for when a user cannot open an internal company application.
+
+Symptoms:
+- The internal website does not open.
+- "Forbidden", "unauthorized", or "access denied" appears.
+- The login page keeps reappearing.
+- The application can only be opened from the office network.
+
+Possible causes:
+- The user is not connected to the VPN or office network.
+- Access rights have not been granted.
+- The browser is storing old cache or cookies.
+- The internal application is under maintenance.
+- A certificate or SSO issue.
+
+Solution steps:
+1. Ensure the user is connected to the office network or VPN if required.
+2. Try opening the application in another browser.
+3. Clear the cache and cookies for the related site.
+4. Log out and then log back into the SSO account.
+5. Ensure the correct URL is being used.
+6. Ask if other users are experiencing the same problem.
+
+Escalation:
+- Escalate if "access denied" appears and access is indeed required.
+- Escalate if many users cannot open the same application.
+
+Keywords: internal application, access denied, forbidden, SSO, VPN, browser cache
+
+---
+
+---
+
+### KB-023 - Browser Issues
+
+Category: Browser
+Summary: Guide for when the browser is slow, pages do not display correctly, or website logins are problematic.
+
+Symptoms:
+- A website cannot be opened in one browser.
+- The page displays incorrectly.
+- Repeated logins or "session expired".
+- The browser frequently crashes.
+
+Possible causes:
+- Corrupted cache or cookies.
+- Conflicting browser extensions.
+- An old browser version.
+- DNS or connection issues.
+- The website is experiencing an outage.
+
+Solution steps:
+1. Refresh the page with Ctrl + F5.
+2. Try private or incognito mode.
+3. Clear the cache and cookies for the related site.
+4. Disable unnecessary extensions.
+5. Update the browser to the latest version.
+6. Try another browser to compare.
+
+Escalation:
+- Escalate if a work website still fails in all browsers.
+- Include the URL, an error screenshot, and the time of occurrence.
+
+Keywords: browser error, cache, cookie, website not opening, incognito
+
+---
+
+---
+
+### KB-024 - Device Exposed to Liquid
+
+Category: Hardware
+Summary: Emergency steps for when a laptop, keyboard, or electronic device is exposed to water or other liquids.
+
+Symptoms:
+- The device is exposed to a spill of water, coffee, or other liquid.
+- The keyboard is typing on its own.
+- The device suddenly shuts down.
+- There is an unusual smell.
+
+Possible causes:
+- Liquid has entered electronic components.
+- A short circuit or corrosion has occurred.
+
+Solution steps:
+1. Immediately turn off the device.
+2. Unplug the charger and all external devices.
+3. Do not turn the device back on to test it.
+4. If the battery can be safely removed, remove it.
+5. Dry the exterior with a dry cloth.
+6. Do not use a hair dryer or direct heat source.
+
+Escalation:
+- Escalate immediately to IT for a hardware inspection.
+- Do not continue using the device until it is declared safe.
+
+Keywords: laptop water damage, keyboard liquid spill, spill, short circuit, wet hardware
+
+---
+
+---
+
+### KB-025 - Standard Information for Creating an IT Ticket
+
+Category: Helpdesk Procedure
+Summary: Minimum information needed to ensure an IT ticket is processed quickly.
+
+Information to be collected:
+- User's name and department.
+- A contact number.
+- Device name or asset tag if available.
+- User's location.
+- The problematic application, device, or service.
+- A description of the problem with the sequence of events.
+- The complete error message.
+- A screenshot or photo if possible.
+- The time the incident started.
+- Business impact, for example, one user, one team, or the entire office.
+
+Initial priority:
+- P1: A critical service is down and many users are affected.
+- P2: One team or an important process is disrupted.
+- P3: One user is affected but there is a workaround.
+- P4: A standard request, question, or minor change.
+
+Escalation:
+- Escalate P1 and security issues immediately.
+- Escalate if it requires admin access, network changes, hardware replacement, or management approval.
+
+Keywords: IT ticket, helpdesk, priority, escalation, ticket information, SLA

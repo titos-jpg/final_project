@@ -1,0 +1,7 @@
+# jangan commit file ini!
+.env
+
+#virtual environment
+venv/  
+env/
+.conda/
